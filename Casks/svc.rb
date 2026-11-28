@@ -24,6 +24,11 @@ cask "svc" do
   depends_on :macos
 
   app "svc.app"
+  # svc is one binary with two shells: run it with no arguments and it launches
+  # the app, run it with a command and it behaves like a CLI and exits. Only the
+  # app stanza would leave the command-line half -- the reason v3.0.0 exists --
+  # reachable solely by its full path inside the bundle.
+  binary "#{appdir}/svc.app/Contents/MacOS/svc"
 
   uninstall quit: "com.wails.svc"
 
@@ -40,6 +45,11 @@ cask "svc" do
       The app is not code signed, so the first launch may be blocked by
       Gatekeeper: right-click svc in /Applications, choose Open, then confirm
       Open in the dialog.
+
+      The `svc` command on your PATH is that same binary, so it is killed by
+      Gatekeeper too -- exit 137 with no output -- until the one-time approval
+      above has been done from Finder. Open the app once and the terminal
+      command works from then on.
 
       svc keeps every managed SDK, its shims and its settings in ~/.svc, and
       `svc init` adds one `source ~/.svc.rc` line to your shell rc. None of
