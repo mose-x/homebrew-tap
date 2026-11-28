@@ -49,11 +49,15 @@ brew untap mose-x/tap
 the shims and shell configuration (`brew info mose-x/tap/nvm-rust` prints the
 full caveats, including how to clean up before uninstalling).
 
-`svc` is a desktop app, so it lands in `/Applications` as `svc.app` and covers
-macOS only — Windows and Linux take the installer or the `.deb`/`.rpm` from the
+`svc` is one binary with two shells, so the cask installs both halves: the app
+lands in `/Applications` as `svc.app`, and the same binary is symlinked onto
+your PATH as `svc`, which runs the command line and exits. It covers macOS only
+— Windows and Linux take the installer or the `.deb`/`.rpm` from the
 [release](https://github.com/mose-x/svc/releases/latest). The binary is not code
-signed and the app keeps every managed SDK in `~/.svc`; `brew info --cask
-mose-x/tap/svc` prints the first-launch and cleanup caveats.
+signed, so Gatekeeper kills it — exit 137, no output — until the app has been
+opened once from Finder; that one approval covers the terminal command too. The
+app keeps every managed SDK in `~/.svc`, and `brew info --cask mose-x/tap/svc`
+prints the first-launch and cleanup caveats.
 
 ## Keeping entries current
 
