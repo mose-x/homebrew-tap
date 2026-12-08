@@ -31,10 +31,18 @@ Key rules (full rules take precedence from the hook repo):
 ## Testing requirements
 
 Every change to `scripts/*.sh` needs matching coverage in
-`scripts/test_bump.sh`, and every change to an entry needs
-`scripts/validate-brew.sh --no-install` to pass locally. Do not run
-`validate-brew.sh` without `--no-install` on a developer machine: it installs
-into the real Homebrew prefix.
+`scripts/test_bump.sh`, and every change to an entry needs `brew audit
+--strict`, `brew style` and the install/test/uninstall cycle to pass -- which
+is what the `brew` job in `.github/workflows/tap.yml` runs on a disposable
+macOS runner.
+
+Do not run `scripts/validate-brew.sh` on a machine that has this tap installed,
+with or without `--no-install`. It deletes
+`$(brew --repository)/Library/Taps/mose-x/homebrew-tap`, copies the working tree
+over it and untaps it on exit; `--no-install` only decides whether it *also*
+installs into the real Homebrew prefix. Check `brew tap-info mose-x/tap` first.
+Locally, run `scripts/test_bump.sh` -- offline, no brew, no network -- and leave
+the brew cycle to CI.
 
 Ruby entries have no unit tests of their own — `brew audit --strict`,
 `brew style` and the install/test cycle in CI are the test.
