@@ -7,10 +7,17 @@
 # (unless --no-install) a real install + `brew test` + uninstall of every
 # formula and cask.
 #
-# The uncommitted working tree is what gets validated, and the tap directory
-# is removed again on exit, so nothing else on the machine changes. Installing
-# does touch the real Homebrew prefix, which is why it is refused outside CI
-# unless BREW_VALIDATE_ALLOW_INSTALL=1 is set.
+# The uncommitted working tree is what gets validated, and it is validated
+# inside Homebrew's own tap directory: this script deletes
+# $(brew --repository)/Library/Taps/mose-x/homebrew-tap, copies the tree over
+# it, and untaps it again on exit. --no-install changes only whether it also
+# installs into the real Homebrew prefix -- never whether the tap directory is
+# replaced and then removed. On a machine that uses mose-x/tap for real that
+# destroys the user's checkout, so check `brew tap-info mose-x/tap` first; CI
+# runners are disposable and are where this is meant to run.
+#
+# Installing into the real prefix is additionally refused outside CI unless
+# BREW_VALIDATE_ALLOW_INSTALL=1 is set.
 
 set -euo pipefail
 
@@ -43,9 +50,12 @@ export HOMEBREW_NO_AUTO_UPDATE=1
 export HOMEBREW_NO_INSTALL_CLEANUP=1
 export HOMEBREW_NO_ENV_HINTS=1
 
-# Homebrew 6 dropped `--no-quarantine`: it no longer stamps cask artifacts at
-# all, so there is nothing to opt out of. Pass the flag only where the brew in
-# front of us still offers it.
+# `--no-quarantine` is gone from `brew install` as of Homebrew 7, but that does
+# not mean casks arrive unquarantined: on macOS, extend/os/mac/cask/quarantine.rb
+# still stamps com.apple.quarantine on every download, with "Homebrew Cask" as
+# the agent (verified on 7.0.20). So this is only a compatibility probe -- pass
+# the flag where the brew in front of us still offers it, and let a newer one
+# quarantine as it pleases.
 cask_install_flags=()
 if brew install --help 2>&1 | grep -q -- '--no-quarantine'; then
   cask_install_flags+=(--no-quarantine)
