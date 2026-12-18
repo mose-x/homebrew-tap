@@ -10,21 +10,21 @@ class NvmRust < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.0/nvm-2.4.0-macos-arm64.tar.gz"
-      sha256 "109d5ecf4a275fe9eb034f381b7110ae093f8f2a4090b93edf525718c3aecd23"
+      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.1/nvm-2.4.1-macos-arm64.tar.gz"
+      sha256 "fb486c57bd7efbedf61782ee2a45432a88e4a29e4e709852ff1d58338fad25ad"
     else
-      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.0/nvm-2.4.0-macos-x64.tar.gz"
-      sha256 "9f2d4b57727429449d6b96afd1ab18ce81aabcb1724fbe9632a20bad5c45863f"
+      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.1/nvm-2.4.1-macos-x64.tar.gz"
+      sha256 "f53a48b03a4512116a5ef60b0578583b76285795f5ddeb06b3b93802e43ff036"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.0/nvm-2.4.0-linux-arm64.tar.gz"
-      sha256 "abaaeb509366db34a22b6a335c0c9dcf12f17ab69248de6c8a0d1659865114c0"
+      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.1/nvm-2.4.1-linux-arm64.tar.gz"
+      sha256 "9cd774e044318bdf995902e04f48d53ca028184f0e2e3d63d18d9b7a43694b1f"
     else
-      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.0/nvm-2.4.0-linux-x64.tar.gz"
-      sha256 "67b85f6ecbd5fe37abf93b3eeb5d2475eb2a6682d86364f448d6dd15bf9c8509"
+      url "https://github.com/mose-x/nvm-rust/releases/download/v2.4.1/nvm-2.4.1-linux-x64.tar.gz"
+      sha256 "81d2f6cf2b81ae7a94d972bc021c66b99fd9e89a9019d5d1d2b58e25f7e80a67"
     end
   end
 
