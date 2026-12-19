@@ -40,8 +40,27 @@ cask "svc" do
     "~/Library/WebKit/com.wails.svc",
   ]
 
-  caveats do
-    <<~EOS
+  # The Gatekeeper story is architecture-specific and the two halves
+  # contradict each other, so one shared paragraph cannot tell it: Intel ships
+  # unsigned and keeps the right-click -> Open bypass, while arm64 ships ad-hoc
+  # signed and a signed quarantined app has no bypass at all -- Gatekeeper
+  # reports "damaged" and offers nothing to click, so the quarantine attribute
+  # has to go. Telling an Apple Silicon user to right-click would walk them
+  # straight into that dialog.
+  gatekeeper_note = on_arch_conditional(
+    arm: <<~EOS,
+      The app is ad-hoc signed, and Homebrew stamps the quarantine attribute
+      on what it downloads: ad-hoc plus quarantine is exactly the combination
+      Gatekeeper reports as "damaged" with no Open button to click. Clear the
+      attribute once and both the window and the `svc` command work from then
+      on:
+
+        xattr -dr com.apple.quarantine #{appdir}/svc.app
+
+      Downloading the dmg with curl instead of a browser skips the step, since
+      curl stamps no quarantine; the README's Apple Silicon section shows how.
+    EOS
+    intel: <<~EOS
       The app is not code signed, so the first launch may be blocked by
       Gatekeeper: right-click svc in /Applications, choose Open, then confirm
       Open in the dialog.
@@ -50,7 +69,12 @@ cask "svc" do
       Gatekeeper too -- exit 137 with no output -- until the one-time approval
       above has been done from Finder. Open the app once and the terminal
       command works from then on.
+    EOS
+  )
 
+  caveats do
+    <<~EOS
+      #{gatekeeper_note}
       svc keeps every managed SDK, its shims and its settings in ~/.svc, and
       `svc init` adds one `source ~/.svc.rc` line to your shell rc. None of
       that is removed by `brew uninstall`, and `brew uninstall --zap` only
