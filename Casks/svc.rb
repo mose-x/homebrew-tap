@@ -46,9 +46,12 @@ cask "svc" do
   # signed and a signed quarantined app has no bypass at all -- Gatekeeper
   # reports "damaged" and offers nothing to click, so the quarantine attribute
   # has to go. Telling an Apple Silicon user to right-click would walk them
-  # straight into that dialog.
-  gatekeeper_note = on_arch_conditional(
-    arm: <<~EOS,
+  # straight into that dialog. Plain Ruby rather than on_arch_conditional: a
+  # bare call of it is not a stanza the audit's order check accepts, and
+  # Hardware::CPU.arm? ignores SimulateSystem, which is how both arches
+  # get read back in tests.
+  gatekeeper_note = if OnSystem.arch_condition_met?(:arm)
+    <<~EOS
       The app is ad-hoc signed, and Homebrew stamps the quarantine attribute
       on what it downloads: ad-hoc plus quarantine is exactly the combination
       Gatekeeper reports as "damaged" with no Open button to click. Clear the
@@ -60,7 +63,8 @@ cask "svc" do
       Downloading the dmg with curl instead of a browser skips the step, since
       curl stamps no quarantine; the README's Apple Silicon section shows how.
     EOS
-    intel: <<~EOS
+  else
+    <<~EOS
       The app is not code signed, so the first launch may be blocked by
       Gatekeeper: right-click svc in /Applications, choose Open, then confirm
       Open in the dialog.
@@ -70,7 +74,7 @@ cask "svc" do
       above has been done from Finder. Open the app once and the terminal
       command works from then on.
     EOS
-  )
+  end
 
   caveats do
     <<~EOS
