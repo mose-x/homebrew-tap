@@ -24,10 +24,11 @@ cask "svc" do
   depends_on :macos
 
   app "svc.app"
-  # svc is one binary with two shells: run it with no arguments and it launches
-  # the app, run it with a command and it behaves like a CLI and exits. Only the
-  # app stanza would leave the command-line half -- the reason v3.0.0 exists --
-  # reachable solely by its full path inside the bundle.
+  # svc is one binary with two shells: the desktop entry opens the app, and in
+  # a terminal bare `svc` prints help while `svc <command>` behaves like a CLI
+  # and exits. Only the app stanza would leave the command-line half -- the
+  # reason v3.0.0 exists -- reachable solely by its full path inside the bundle.
+  # The app also self-heals a per-user CLI link at ~/.local/bin/svc on launch.
   binary "#{appdir}/svc.app/Contents/MacOS/svc"
 
   uninstall quit: "com.wails.svc"
