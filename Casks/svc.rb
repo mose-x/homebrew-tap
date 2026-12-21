@@ -1,13 +1,13 @@
 cask "svc" do
   on_arm do
-    version "3.1.0"
-    sha256 "01a01d87e64e2d530d39b6a50924b56d68bb0dad0811603f3e126623a2721092"
+    version "4.0.0"
+    sha256 "84dc00ad1199b87eac91f23fbe5b8f5fb7ae5a9acce1db3517373c693a2a32ff"
 
     url "https://github.com/mose-x/svc/releases/download/v#{version}/svc-#{version}-macos-arm64.dmg"
   end
   on_intel do
-    version "3.1.0"
-    sha256 "4e805cdc4326e650e76acc438e11619c504f1600ba12fdf562a3eae6a43149e9"
+    version "4.0.0"
+    sha256 "f6b76cececd4a4e378983fe4c9deaa5c8a0f659b09cec51e80371d7c86a47d84"
 
     url "https://github.com/mose-x/svc/releases/download/v#{version}/svc-#{version}-macos-x64.dmg"
   end
